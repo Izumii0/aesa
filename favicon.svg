@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0b3d91"/>
+      <stop offset="100%" stop-color="#060810"/>
+    </radialGradient>
+    <radialGradient id="planet" cx="38%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#4a9eff"/>
+      <stop offset="60%" stop-color="#0b3d91"/>
+      <stop offset="100%" stop-color="#060d2e"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1e6fd9" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#1e6fd9" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur">
+      <feGaussianBlur stdDeviation="1.5"/>
+    </filter>
+  </defs>
+
+  <!-- Background circle -->
+  <circle cx="32" cy="32" r="32" fill="url(#bg)"/>
+
+  <!-- Glow effect -->
+  <circle cx="32" cy="32" r="28" fill="url(#glow)" filter="url(#blur)"/>
+
+  <!-- Orbit rings -->
+  <ellipse cx="32" cy="32" rx="26" ry="8" fill="none" stroke="#1e6fd9" stroke-width="0.8" stroke-opacity="0.5" transform="rotate(-25 32 32)"/>
+  <ellipse cx="32" cy="32" rx="20" ry="6" fill="none" stroke="#fc3d21" stroke-width="0.6" stroke-opacity="0.4" transform="rotate(45 32 32)"/>
+
+  <!-- Main planet -->
+  <circle cx="32" cy="32" r="14" fill="url(#planet)"/>
+
+  <!-- Planet atmosphere glow -->
+  <circle cx="32" cy="32" r="14" fill="none" stroke="#4a9eff" stroke-width="1.5" stroke-opacity="0.4"/>
+
+  <!-- Planet surface details -->
+  <path d="M22 30 Q27 26 33 30 Q38 34 43 30" fill="none" stroke="#ffffff" stroke-width="0.6" stroke-opacity="0.3"/>
+  <path d="M24 35 Q30 31 36 35 Q40 38 42 35" fill="none" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.2"/>
+
+  <!-- Orbiting satellite dot -->
+  <circle cx="52" cy="24" r="2.5" fill="#fc3d21" opacity="0.9"/>
+  <circle cx="52" cy="24" r="4" fill="none" stroke="#fc3d21" stroke-width="0.5" opacity="0.5"/>
+
+  <!-- Small stars -->
+  <circle cx="8" cy="10" r="1" fill="white" opacity="0.8"/>
+  <circle cx="55" cy="50" r="0.8" fill="white" opacity="0.6"/>
+  <circle cx="10" cy="48" r="0.7" fill="white" opacity="0.5"/>
+  <circle cx="58" cy="14" r="0.9" fill="white" opacity="0.7"/>
+  <circle cx="48" cy="8" r="0.6" fill="white" opacity="0.5"/>
+  <circle cx="6" cy="30" r="0.8" fill="white" opacity="0.6"/>
+
+  <!-- CE text -->
+  <text x="32" y="36" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="9" font-weight="900" fill="white" opacity="0.95" letter-spacing="1">CE</text>
+</svg>

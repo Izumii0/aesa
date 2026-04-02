@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cosmos Explorer — Acompanhe missões espaciais da NASA e SpaceX em tempo real." />
+  <title>AESA</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800;900&family=Barlow:ital,wght@0,300;0,400;0,500;1,300&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <canvas class="starfield" id="starfield"></canvas>
+  <div class="nebula"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <a class="nav-logo" href="#">
+      <div class="logo-icon">
+        <svg viewBox="0 0 40 40" width="36" height="36">
+          <defs><radialGradient id="lg" cx="38%" cy="35%" r="65%"><stop offset="0%" stop-color="#4a9eff"/><stop offset="100%" stop-color="#0b3d91"/></radialGradient></defs>
+          <ellipse cx="20" cy="20" rx="18" ry="6" fill="none" stroke="#1e6fd9" stroke-width="0.8" stroke-opacity="0.6" transform="rotate(-20 20 20)"/>
+          <ellipse cx="20" cy="20" rx="13" ry="4" fill="none" stroke="#fc3d21" stroke-width="0.6" stroke-opacity="0.5" transform="rotate(50 20 20)"/>
+          <circle cx="20" cy="20" r="9" fill="url(#lg)"/>
+          <circle cx="20" cy="20" r="9" fill="none" stroke="#4a9eff" stroke-width="1" stroke-opacity="0.5"/>
+          <circle cx="31" cy="11" r="1.8" fill="#fc3d21"/>
+        </svg>
+      </div>
+      <div class="logo-wordmark">
+        <span class="logo-cosmos">AESA</span>
+        <span class="logo-explorer">GOV</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active">INÍCIO</a></li>
+      <li><a href="#live" class="nav-link">AO VIVO</a></li>
+      <li><a href="#missions" class="nav-link">MISSÕES</a></li>
+      <li><a href="#launches" class="nav-link">LANÇAMENTOS</a></li>
+      <li><a href="#iss" class="nav-link">ISS</a></li>
+      <li><a href="#gallery" class="nav-link">GALERIA</a></li>
+      <li><a href="#news" class="nav-link">NOTÍCIAS</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="utc-clock"><span class="utc-label">UTC</span><span id="clockTime">00:00:00</span></div>
+      <button class="btn-nav" id="btnLogin">LOGIN</button>
+      <button class="btn-nav btn-primary" id="btnRegister">CADASTRAR</button>
+    </div>
+    <button class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-eyebrow"><span class="live-dot"></span><span>TRANSMISSÃO AO VIVO — NASA &amp; SPACEX</span></div>
+      <h1 class="hero-title">
+        <span class="line1">FRONTEIRA</span>
+        <span class="line2">DO <em>COSMOS</em></span>
+      </h1>
+      <p class="hero-desc">Dados em tempo real de missões espaciais. Rastreie a ISS, acompanhe lançamentos e explore o universo.</p>
+      <div class="hero-actions">
+        <button class="btn-hero-primary" onclick="scrollToSection('live')"><span class="btn-icon">◉</span> VER AO VIVO</button>
+        <button class="btn-hero-ghost" onclick="openRegister()">CRIAR CONTA GRÁTIS</button>
+      </div>
+    </div>
+    <div class="solar-system" aria-hidden="true">
+      <div class="sun"></div>
+      <div class="orbit orbit-1"><div class="planet p1"></div></div>
+      <div class="orbit orbit-2"><div class="planet p2"></div></div>
+      <div class="orbit orbit-3"><div class="planet p3"></div></div>
+      <div class="orbit orbit-4"><div class="planet p4"></div></div>
+    </div>
+    <div class="hero-stats-bar">
+      <div class="hstat"><span class="hstat-val">247</span><span class="hstat-lbl">MISSÕES ATIVAS</span></div>
+      <div class="hstat-sep"></div>
+      <div class="hstat"><span class="hstat-val">27,000+</span><span class="hstat-lbl">OBJETOS EM ÓRBITA</span></div>
+      <div class="hstat-sep"></div>
+      <div class="hstat"><span class="hstat-val" id="issSpeed">27,600</span><span class="hstat-lbl">KM/H — ISS</span></div>
+      <div class="hstat-sep"></div>
+      <div class="hstat"><span class="hstat-val">9,812</span><span class="hstat-lbl">FOTOS APOD</span></div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-bar">
+    <div class="ticker-tag">🛸 AO VIVO</div>
+    <div class="ticker-track">
+      <div class="ticker-content">
+        <span>🚀 SPACEX FALCON 9 — PRÓXIMO LANÇAMENTO: STARLINK GROUP 15-3</span>
+        <span>🔭 NASA JWST — NOVA IMAGEM: GALÁXIA NGC 1300 A 61 MILHÕES DE ANOS-LUZ</span>
+        <span>🌑 ARTEMIS III — TREINAMENTO LUNAR CONCLUÍDO — LANÇAMENTO Q3 2026</span>
+        <span>🛰️ ISS — ALTITUDE ATUAL: 408 KM — VELOCIDADE: 27,600 KM/H</span>
+        <span>⭐ EXOPLANETA TOI-700e CONFIRMADO NA ZONA HABITÁVEL</span>
+        <span>🔴 PERSEVERANCE — SOL 1,134 — NOVA AMOSTRA COLETADA</span>
+        <span>🌌 VOYAGER 1 — 24 BILHÕES DE KM — AINDA OPERACIONAL</span>
+        <span>🚀 SPACEX FALCON 9 — PRÓXIMO LANÇAMENTO: STARLINK GROUP 15-3</span>
+        <span>🔭 NASA JWST — NOVA IMAGEM: GALÁXIA NGC 1300 A 61 MILHÕES DE ANOS-LUZ</span>
+        <span>🌑 ARTEMIS III — TREINAMENTO LUNAR CONCLUÍDO — LANÇAMENTO Q3 2026</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIVE MISSIONS -->
+  <section class="section" id="live">
+    <div class="section-header">
+      <div class="section-eyebrow"><span class="live-dot"></span> TRANSMISSÃO AO VIVO</div>
+      <h2 class="section-title">MISSÕES <span class="accent">NASA &amp; SPACEX</span></h2>
+      <p class="section-desc">Dados atualizados em tempo real das principais operações espaciais em andamento.</p>
+    </div>
+    <div class="live-tabs">
+      <button class="live-tab active" data-tab="all">TODAS</button>
+      <button class="live-tab" data-tab="nasa">NASA</button>
+      <button class="live-tab" data-tab="spacex">SPACEX</button>
+      <button class="live-tab" data-tab="iss">ISS</button>
+    </div>
+    <div class="live-grid">
+
+      <!-- NASA APOD -->
+      <div class="live-card nasa-card" data-org="nasa">
+        <div class="live-card-header">
+          <div class="org-badge nasa">NASA</div>
+          <div class="live-indicator"><span class="live-dot sm"></span>AO VIVO</div>
+          <div class="update-time">APOD — Diário</div>
+        </div>
+        <div class="apod-container" id="apodContainer">
+          <div class="apod-loading"><div class="orbit-loader"></div><span>Carregando imagem do dia...</span></div>
+        </div>
+        <div class="live-card-footer">
+          <div class="mission-id mono">NASA · APOD</div>
+          <div class="data-tag">IMAGEM DO DIA</div>
+        </div>
+      </div>
+
+      <!-- SpaceX Next Launch -->
+      <div class="live-card spacex-card" data-org="spacex">
+        <div class="live-card-header">
+          <div class="org-badge spacex">SpaceX</div>
+          <div class="live-indicator pending"><span class="dot-pending"></span>AGUARDANDO</div>
+          <div class="update-time">Ao vivo</div>
+        </div>
+        <div class="launch-panel">
+          <div class="launch-rocket">
+            <svg viewBox="0 0 60 120" width="55" height="110">
+              <defs><linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#666"/><stop offset="50%" stop-color="#ddd"/><stop offset="100%" stop-color="#666"/></linearGradient></defs>
+              <polygon points="30,5 20,35 20,90 40,90 40,35" fill="url(#rg)"/>
+              <polygon points="30,5 20,35 40,35" fill="#ccc"/>
+              <polygon points="20,75 8,100 20,95" fill="#555"/>
+              <polygon points="40,75 52,100 40,95" fill="#555"/>
+              <circle cx="30" cy="50" r="5" fill="#1e6fd9" opacity="0.9"/>
+              <circle cx="30" cy="50" r="5" fill="none" stroke="#4a9eff" stroke-width="1"/>
+              <ellipse cx="30" cy="95" rx="7" ry="4" fill="#fc3d21" opacity="0.8" class="exhaust-anim"/>
+              <ellipse cx="30" cy="103" rx="5" ry="8" fill="#ff8800" opacity="0.4" class="exhaust-anim2"/>
+            </svg>
+          </div>
+          <div class="launch-info">
+            <div class="launch-name">Starlink Group 15-3</div>
+            <div class="launch-vehicle mono">Falcon 9 · Booster B1062</div>
+            <div class="launch-site">📍 LC-39A, Kennedy Space Center</div>
+            <div class="countdown-label">TEMPO PARA LANÇAMENTO</div>
+            <div class="countdown">
+              <div class="cd-block"><span id="cdDays">--</span><label>DIAS</label></div>
+              <div class="cd-sep">:</div>
+              <div class="cd-block"><span id="cdHours">--</span><label>HRS</label></div>
+              <div class="cd-sep">:</div>
+              <div class="cd-block"><span id="cdMins">--</span><label>MIN</label></div>
+              <div class="cd-sep">:</div>
+              <div class="cd-block"><span id="cdSecs">--</span><label>SEG</label></div>
+            </div>
+            <div class="launch-status-bar">
+              <div class="lsb-item ok">✓ GO PROP</div>
+              <div class="lsb-item ok">✓ GO VÔOS</div>
+              <div class="lsb-item ok">✓ GO MISSÃO</div>
+              <div class="lsb-item warn">⚡ CLIMA</div>
+            </div>
+          </div>
+        </div>
+        <div class="live-card-footer">
+          <div class="mission-id mono">SX-F9-B1062-17</div>
+          <div class="data-tag">PRÓXIMO LANÇAMENTO</div>
+        </div>
+      </div>
+
+      <!-- ISS Tracker -->
+      <div class="live-card iss-card" data-org="iss">
+        <div class="live-card-header">
+          <div class="org-badge iss">ISS</div>
+          <div class="live-indicator"><span class="live-dot sm"></span>AO VIVO</div>
+          <div class="update-time">Atualizado: <span id="issUpdateTime">0</span>s atrás</div>
+        </div>
+        <div class="iss-map" id="issMap">
+          <svg viewBox="0 0 500 260" width="100%" class="world-map">
+            <rect width="500" height="260" fill="#060d1f"/>
+            <g stroke="#1a2a4a" stroke-width="0.5" opacity="0.4">
+              <line x1="0" y1="65" x2="500" y2="65"/><line x1="0" y1="130" x2="500" y2="130"/>
+              <line x1="0" y1="195" x2="500" y2="195"/><line x1="125" y1="0" x2="125" y2="260"/>
+              <line x1="250" y1="0" x2="250" y2="260"/><line x1="375" y1="0" x2="375" y2="260"/>
+            </g>
+            <line x1="0" y1="130" x2="500" y2="130" stroke="#1e6fd9" stroke-width="0.8" opacity="0.3" stroke-dasharray="4,4"/>
+            <!-- Continents -->
+            <path d="M60,50 L100,45 L120,60 L130,90 L110,120 L90,130 L70,120 L55,100 L50,75 Z" fill="#0d2a4a" stroke="#1a3a6a" stroke-width="0.5"/>
+            <path d="M110,140 L135,135 L145,155 L140,200 L120,215 L100,200 L95,175 L100,155 Z" fill="#0d2a4a" stroke="#1a3a6a" stroke-width="0.5"/>
+            <path d="M220,45 L255,42 L265,55 L260,75 L240,80 L225,70 L215,58 Z" fill="#0d2a4a" stroke="#1a3a6a" stroke-width="0.5"/>
+            <path d="M225,85 L260,80 L275,100 L275,160 L255,185 L230,180 L215,160 L210,120 L215,95 Z" fill="#0d2a4a" stroke="#1a3a6a" stroke-width="0.5"/>
+            <path d="M265,42 L380,38 L400,60 L390,100 L350,110 L300,100 L270,80 L260,60 Z" fill="#0d2a4a" stroke="#1a3a6a" stroke-width="0.5"/>
+            <path d="M360,155 L405,148 L420,170 L415,195 L390,205 L362,195 L350,175 Z" fill="#0d2a4a" stroke="#1a3a6a" stroke-width="0.5"/>
+            <ellipse cx="250" cy="130" rx="240" ry="78" fill="none" stroke="#1e6fd9" stroke-width="0.8" stroke-opacity="0.25" stroke-dasharray="6,4"/>
+            <circle id="issMapDot" cx="250" cy="130" r="5" fill="#fc3d21"/>
+            <circle id="issMapPulse" cx="250" cy="130" r="10" fill="none" stroke="#fc3d21" stroke-width="1" opacity="0.4"/>
+            <circle id="issHorizon" cx="250" cy="130" r="26" fill="none" stroke="#fc3d21" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.25"/>
+          </svg>
+        </div>
+        <div class="iss-telemetry">
+          <div class="telem-item"><span class="telem-label">LATITUDE</span><span class="telem-value mono" id="issLat">--°</span></div>
+          <div class="telem-item"><span class="telem-label">LONGITUDE</span><span class="telem-value mono" id="issLon">--°</span></div>
+          <div class="telem-item"><span class="telem-label">ALTITUDE</span><span class="telem-value mono" id="issAlt">408 km</span></div>
+          <div class="telem-item"><span class="telem-label">VELOCIDADE</span><span class="telem-value mono">27,600 km/h</span></div>
+        </div>
+        <div class="live-card-footer">
+          <div class="mission-id mono">ISS · EXPEDIÇÃO 72</div>
+          <div class="data-tag">7 TRIPULANTES</div>
+        </div>
+      </div>
+
+      <!-- Mars Perseverance -->
+      <div class="live-card mars-card" data-org="nasa">
+        <div class="live-card-header">
+          <div class="org-badge nasa">NASA</div>
+          <div class="live-indicator"><span class="live-dot sm"></span>OPERACIONAL</div>
+          <div class="update-time">Mars Local Time</div>
+        </div>
+        <div class="mars-panel">
+          <div class="mars-globe"><div class="mars-planet"></div><div class="mars-rover-dot"></div></div>
+          <div class="mars-data">
+            <div class="mars-mission-name">PERSEVERANCE</div>
+            <div class="mars-sol mono">SOL 1,134</div>
+            <div class="mars-stats-grid">
+              <div class="ms-item"><span class="ms-val">−63°C</span><span class="ms-lbl">TEMPERATURA</span></div>
+              <div class="ms-item"><span class="ms-val">45.3 km</span><span class="ms-lbl">PERCORRIDOS</span></div>
+              <div class="ms-item"><span class="ms-val">23</span><span class="ms-lbl">AMOSTRAS</span></div>
+              <div class="ms-item"><span class="ms-val">Jezero</span><span class="ms-lbl">CRATERA</span></div>
+            </div>
+            <div class="mars-activity"><div class="activity-dot"></div><span id="marsActivity">Analisando amostra rochosa S32</span></div>
+          </div>
+        </div>
+        <div class="live-card-footer">
+          <div class="mission-id mono">NASA · MARS 2020</div>
+          <div class="data-tag">CRATER JEZERO</div>
+        </div>
+      </div>
+
+      <!-- James Webb -->
+      <div class="live-card webb-card" data-org="nasa">
+        <div class="live-card-header">
+          <div class="org-badge nasa">NASA</div>
+          <div class="live-indicator"><span class="live-dot sm"></span>OBSERVANDO</div>
+          <div class="update-time">L2 — 1.5M km</div>
+        </div>
+        <div class="webb-panel">
+          <div class="webb-viz">
+            <div class="webb-star ws1"></div><div class="webb-star ws2"></div><div class="webb-star ws3"></div>
+            <div class="webb-nebula-vis"></div>
+            <div class="webb-crosshair"></div>
+          </div>
+          <div class="webb-info">
+            <div class="webb-target-name">NGC 1300</div>
+            <div class="webb-target-type mono">GALÁXIA ESPIRAL BARRADA</div>
+            <div class="webb-params">
+              <div class="wp-row"><span>Distância</span><span class="mono">61 Mly</span></div>
+              <div class="wp-row"><span>Instrumento</span><span class="mono">NIRCam</span></div>
+              <div class="wp-row"><span>Exposição</span><span class="mono" id="webbExpTime">04:23:11</span></div>
+              <div class="wp-row"><span>Temperatura</span><span class="mono">−233°C</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="live-card-footer">
+          <div class="mission-id mono">JWST · OBS-2847</div>
+          <div class="data-tag">INFRAVERMELHO</div>
+        </div>
+      </div>
+
+      <!-- SpaceX Starship -->
+      <div class="live-card starship-card" data-org="spacex">
+        <div class="live-card-header">
+          <div class="org-badge spacex">SpaceX</div>
+          <div class="live-indicator pending"><span class="dot-pending"></span>DESENVOLVIMENTO</div>
+          <div class="update-time">Starbase, TX</div>
+        </div>
+        <div class="starship-panel">
+          <div class="starship-viz">
+            <div class="ss-ship"></div>
+            <div class="ss-booster"></div>
+            <div class="ss-arm"></div>
+            <div class="ss-ground"></div>
+          </div>
+          <div class="starship-info">
+            <div class="starship-name">STARSHIP</div>
+            <div class="starship-sub mono">FLIGHT 9 — INTEGRAÇÃO</div>
+            <div class="starship-params">
+              <div class="wp-row"><span>Motores</span><span class="mono">33 × Raptor V3</span></div>
+              <div class="wp-row"><span>Altura total</span><span class="mono">121 m</span></div>
+              <div class="wp-row"><span>Payload LEO</span><span class="mono">150+ ton</span></div>
+              <div class="wp-row"><span>Status</span><span class="mono accent">Em integração</span></div>
+            </div>
+            <div class="progress-label">PROGRAMA DE VOOS</div>
+            <div class="mission-progress">
+              <div class="mp-step done">IFT-1</div>
+              <div class="mp-step done">IFT-4</div>
+              <div class="mp-step done">IFT-8</div>
+              <div class="mp-step active">IFT-9</div>
+              <div class="mp-step">ORBITAL</div>
+            </div>
+          </div>
+        </div>
+        <div class="live-card-footer">
+          <div class="mission-id mono">SX-SS-IFT9</div>
+          <div class="data-tag">Q2 2026</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UPCOMING LAUNCHES -->
+  <section class="section launches-section" id="launches">
+    <div class="section-header">
+      <div class="section-eyebrow">// AGENDA DE LANÇAMENTOS</div>
+      <h2 class="section-title">PRÓXIMOS <span class="accent">LANÇAMENTOS</span></h2>
+    </div>
+    <div class="launches-list">
+      <div class="launch-row">
+        <div class="lr-date"><span class="lr-day">15</span><span class="lr-month">ABR</span></div>
+        <div class="lr-org-dot spacex-dot"></div>
+        <div class="lr-info"><div class="lr-name">Starlink Group 15-3</div><div class="lr-vehicle mono">Falcon 9 · LC-39A, KSC</div></div>
+        <div class="lr-status awaiting">AGUARDANDO</div>
+        <div class="lr-countdown mono" data-launch="2026-04-15T18:00:00Z">--</div>
+      </div>
+      <div class="launch-row">
+        <div class="lr-date"><span class="lr-day">22</span><span class="lr-month">ABR</span></div>
+        <div class="lr-org-dot nasa-dot"></div>
+        <div class="lr-info"><div class="lr-name">GOES-U Orbit Adjust</div><div class="lr-vehicle mono">NASA · Geostationary</div></div>
+        <div class="lr-status go">GO</div>
+        <div class="lr-countdown mono" data-launch="2026-04-22T14:30:00Z">--</div>
+      </div>
+      <div class="launch-row">
+        <div class="lr-date"><span class="lr-day">02</span><span class="lr-month">MAI</span></div>
+        <div class="lr-org-dot spacex-dot"></div>
+        <div class="lr-info"><div class="lr-name">Crew Dragon — Axiom Mission 4</div><div class="lr-vehicle mono">Falcon 9 · LC-39A, KSC</div></div>
+        <div class="lr-status go">GO</div>
+        <div class="lr-countdown mono" data-launch="2026-05-02T10:00:00Z">--</div>
+      </div>
+      <div class="launch-row">
+        <div class="lr-date"><span class="lr-day">18</span><span class="lr-month">MAI</span></div>
+        <div class="lr-org-dot nasa-dot"></div>
+        <div class="lr-info"><div class="lr-name">Europa Clipper — Flyby Maneuver</div><div class="lr-vehicle mono">NASA · Deep Space</div></div>
+        <div class="lr-status awaiting">PLANEJADO</div>
+        <div class="lr-countdown mono" data-launch="2026-05-18T20:00:00Z">--</div>
+      </div>
+      <div class="launch-row">
+        <div class="lr-date"><span class="lr-day">--</span><span class="lr-month">Q3</span></div>
+        <div class="lr-org-dot spacex-dot"></div>
+        <div class="lr-info"><div class="lr-name">Starship IFT-9 — Orbital Test</div><div class="lr-vehicle mono">Starship/SH · Starbase, TX</div></div>
+        <div class="lr-status tbd">A CONFIRMAR</div>
+        <div class="lr-countdown mono">TBD</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ISS CREW -->
+  <section class="section dark-section" id="iss">
+    <div class="section-header">
+      <div class="section-eyebrow">// EM ÓRBITA AGORA</div>
+      <h2 class="section-title">EXPEDIÇÃO <span class="accent">72 — ISS</span></h2>
+      <p class="section-desc">Astronautas atualmente a 408 km de altitude, orbitando a Terra a 27.600 km/h.</p>
+    </div>
+    <div class="iss-section-grid">
+      <div class="crew-grid">
+        <div class="crew-card"><div class="crew-avatar roscosmos-av"><span>OK</span></div><div class="crew-name">Oleg Kononenko</div><div class="crew-agency mono">ROSCOSMOS</div><div class="crew-role">Comandante</div><div class="crew-days" id="crew1">423 dias em órbita</div></div>
+        <div class="crew-card"><div class="crew-avatar nasa-av"><span>BW</span></div><div class="crew-name">Butch Wilmore</div><div class="crew-agency mono">NASA</div><div class="crew-role">Eng. de Vôo</div><div class="crew-days" id="crew2">280 dias em órbita</div></div>
+        <div class="crew-card"><div class="crew-avatar nasa-av"><span>SW</span></div><div class="crew-name">Suni Williams</div><div class="crew-agency mono">NASA</div><div class="crew-role">Eng. de Vôo</div><div class="crew-days" id="crew3">280 dias em órbita</div></div>
+        <div class="crew-card"><div class="crew-avatar esa-av"><span>AK</span></div><div class="crew-name">Alexander Grebenkin</div><div class="crew-agency mono">ROSCOSMOS</div><div class="crew-role">Especialista</div><div class="crew-days">120 dias em órbita</div></div>
+      </div>
+      <div class="iss-info-panel">
+        <div class="iss-schematic">
+          <svg viewBox="0 0 300 120" width="100%" opacity="0.85">
+            <rect x="5" y="45" width="55" height="10" rx="2" fill="#1e3a7a" stroke="#4a9eff" stroke-width="0.8"/>
+            <rect x="5" y="63" width="55" height="10" rx="2" fill="#1e3a7a" stroke="#4a9eff" stroke-width="0.8"/>
+            <rect x="240" y="45" width="55" height="10" rx="2" fill="#1e3a7a" stroke="#4a9eff" stroke-width="0.8"/>
+            <rect x="240" y="63" width="55" height="10" rx="2" fill="#1e3a7a" stroke="#4a9eff" stroke-width="0.8"/>
+            <rect x="58" y="54" width="42" height="4" fill="#777"/>
+            <rect x="200" y="54" width="42" height="4" fill="#777"/>
+            <rect x="97" y="48" width="30" height="20" rx="4" fill="#2a3a5a" stroke="#555"/>
+            <rect x="125" y="44" width="50" height="28" rx="5" fill="#3a4a6a" stroke="#888"/>
+            <rect x="173" y="48" width="30" height="20" rx="4" fill="#2a3a5a" stroke="#555"/>
+            <rect x="140" y="28" width="20" height="18" rx="3" fill="#4a5a7a" stroke="#aaa" stroke-width="0.8"/>
+            <rect x="145" y="20" width="10" height="10" rx="2" fill="#555"/>
+            <text x="150" y="64" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a9eff">ISS</text>
+          </svg>
+        </div>
+        <div class="iss-live-data">
+          <div class="ild-row"><span>Órbitas completadas hoje</span><span class="mono accent" id="issOrbits">15.5</span></div>
+          <div class="ild-row"><span>Período orbital</span><span class="mono">92 min</span></div>
+          <div class="ild-row"><span>Inclinação orbital</span><span class="mono">51.6°</span></div>
+          <div class="ild-row"><span>Potência solar gerada</span><span class="mono">~84 kW</span></div>
+          <div class="ild-row"><span>Temperatura externa</span><span class="mono">+121°C / −157°C</span></div>
+          <div class="ild-row"><span>Pressão interna</span><span class="mono">101.3 kPa</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVE MISSIONS -->
+  <section class="section" id="missions">
+    <div class="section-header">
+      <div class="section-eyebrow">// MISSÕES EM ANDAMENTO</div>
+      <h2 class="section-title">EXPLORAÇÕES <span class="accent">ATIVAS</span></h2>
+    </div>
+    <div class="missions-grid">
+      <div class="mission-card mc-featured">
+        <div class="mc-org nasa-org">NASA</div>
+        <div class="mc-status live-s">● AO VIVO</div>
+        <div class="mc-visual mars-v"><div class="mc-planet mars-p"></div></div>
+        <div class="mc-body">
+          <div class="mc-label">MARTE · ROVER</div>
+          <h3 class="mc-title">Perseverance</h3>
+          <p class="mc-desc">Explorando a Cratera Jezero em busca de biossignaturas e preparando amostras para retorno à Terra.</p>
+          <div class="mc-tags"><span class="mc-tag">Astrobiologia</span><span class="mc-tag">Geologia</span><span class="mc-tag">Ingenuity</span></div>
+        </div>
+      </div>
+      <div class="mission-card">
+        <div class="mc-org nasa-org">NASA</div>
+        <div class="mc-status op-s">● OPERACIONAL</div>
+        <div class="mc-visual webb-vis"><div class="webb-hex-sm"></div></div>
+        <div class="mc-body">
+          <div class="mc-label">L2 · TELESCÓPIO</div>
+          <h3 class="mc-title">James Webb</h3>
+          <p class="mc-desc">Observando o universo primitivo no infravermelho com resolução sem precedentes desde o ponto de Lagrange L2.</p>
+          <div class="mc-tags"><span class="mc-tag">Cosmologia</span><span class="mc-tag">Exoplanetas</span></div>
+        </div>
+      </div>
+      <div class="mission-card">
+        <div class="mc-org nasa-org">NASA</div>
+        <div class="mc-status op-s">● OPERACIONAL</div>
+        <div class="mc-visual voy-vis"><div class="mc-planet voy-p"></div></div>
+        <div class="mc-body">
+          <div class="mc-label">ESPAÇO INTERESTELAR</div>
+          <h3 class="mc-title">Voyager 1</h3>
+          <p class="mc-desc">A 24 bilhões de km da Terra, ainda enviando dados sobre o meio interestelar desde 1977.</p>
+          <div class="mc-tags"><span class="mc-tag">Heliosfera</span><span class="mc-tag">Plasma</span></div>
+        </div>
+      </div>
+      <div class="mission-card">
+        <div class="mc-org spacex-org">SpaceX</div>
+        <div class="mc-status dev-s">● DESENVOLVIMENTO</div>
+        <div class="mc-visual art-vis"></div>
+        <div class="mc-body">
+          <div class="mc-label">LUNAR · TRIPULADA</div>
+          <h3 class="mc-title">Artemis III</h3>
+          <p class="mc-desc">Primeira mulher e próximo homem na Lua. Missão de pouso lunar usando o Starship HLS como módulo de descida.</p>
+          <div class="mc-tags"><span class="mc-tag">Lunar</span><span class="mc-tag">Tripulada</span><span class="mc-tag">2026</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section dark-section" id="gallery">
+    <div class="section-header">
+      <div class="section-eyebrow">// GALERIA ESPACIAL</div>
+      <h2 class="section-title">IMAGENS DO <span class="accent">COSMOS</span></h2>
+    </div>
+    <div class="gallery-masonry">
+      <div class="gm-item gm-1"><div class="gm-overlay"><span>Nebulosa do Caranguejo</span><em>Hubble · 6,500 al</em></div></div>
+      <div class="gm-item gm-2"><div class="gm-overlay"><span>Galáxia de Andrômeda</span><em>JWST · 2.5 Mly</em></div></div>
+      <div class="gm-item gm-3"><div class="gm-overlay"><span>Pilares da Criação</span><em>JWST NIRCam · 6,500 al</em></div></div>
+      <div class="gm-item gm-4"><div class="gm-overlay"><span>Anéis de Saturno</span><em>Cassini · 1.2 bi km</em></div></div>
+      <div class="gm-item gm-5"><div class="gm-overlay"><span>Aurora Boreal da ISS</span><em>408 km de altitude</em></div></div>
+      <div class="gm-item gm-6"><div class="gm-overlay"><span>Sol em Alta Energia</span><em>SDO · 150M km</em></div></div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section class="section" id="news">
+    <div class="section-header">
+      <div class="section-eyebrow">// ÚLTIMAS NOTÍCIAS</div>
+      <h2 class="section-title">NOVIDADES DO <span class="accent">ESPAÇO</span></h2>
+    </div>
+    <div class="news-grid">
+      <article class="news-card nc-featured">
+        <div class="nc-org nasa-org">NASA</div>
+        <div class="nc-date mono">28 MAR 2026</div>
+        <h3>Webb revela vapor d'água em exoplaneta na zona habitável</h3>
+        <p>O JWST detectou compostos atmosféricos em K2-18b, a 120 anos-luz, fortalecendo hipóteses sobre mundos oceânicos e habitabilidade.</p>
+        <a class="nc-link" href="#" onclick="openNewsModal('webb-water');return false;">LER RELATÓRIO COMPLETO →</a>
+      </article>
+      <article class="news-card">
+        <div class="nc-org spacex-n">SpaceX</div>
+        <div class="nc-date mono">25 MAR 2026</div>
+        <h4>Starship IFT-9 completa revisão de segurança da FAA</h4>
+        <p>Reguladores aprovam análise ambiental para o próximo voo orbital do foguete mais poderoso já construído.</p>
+        <a class="nc-link" href="#" onclick="openNewsModal('starship-faa');return false;">LER MAIS →</a>
+      </article>
+      <article class="news-card">
+        <div class="nc-org nasa-org">NASA</div>
+        <div class="nc-date mono">20 MAR 2026</div>
+        <h4>Artemis III: tripulação conclui simulação lunar completa</h4>
+        <p>Astronautas finalizam sequência de treinos em câmara de vácuo simulando a superfície e gravidade da Lua.</p>
+        <a class="nc-link" href="#" onclick="openNewsModal('artemis3');return false;">LER MAIS →</a>
+      </article>
+      <article class="news-card">
+        <div class="nc-org esa-n">ESA</div>
+        <div class="nc-date mono">15 MAR 2026</div>
+        <h4>JUICE alcança trajetória de transferência rumo a Júpiter</h4>
+        <p>A sonda europeia Jupiter Icy Moons Explorer realiza manobra gravitacional com sucesso em rota para o gigante gasoso.</p>
+        <a class="nc-link" href="#" onclick="openNewsModal('juice');return false;">LER MAIS →</a>
+      </article>
+      <article class="news-card">
+        <div class="nc-org spacex-n">SpaceX</div>
+        <div class="nc-date mono">10 MAR 2026</div>
+        <h4>Dragon CRS-33 retorna com 250 kg de experimentos</h4>
+        <p>Cápsula amerissa no Pacífico com amostras de pesquisas sobre microgravidade e cristalização de proteínas.</p>
+        <a class="nc-link" href="#" onclick="openNewsModal('dragon-crs33');return false;">LER MAIS →</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter-section">
+    <div class="nl-content">
+      <div class="nl-icon">📡</div>
+      <h2>RECEBA ATUALIZAÇÕES DE MISSÕES</h2>
+      <p>Notificações de lançamentos, imagens do dia e descobertas direto no seu email.</p>
+      <div class="nl-form">
+        <input type="email" id="nlEmail" placeholder="astronauta@email.com" />
+        <button onclick="handleNewsletter()">INSCREVER-SE</button>
+      </div>
+      <div class="nl-msg" id="nlMsg"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg viewBox="0 0 40 40" width="32" height="32"><defs><radialGradient id="lg5" cx="38%" cy="35%" r="65%"><stop offset="0%" stop-color="#4a9eff"/><stop offset="100%" stop-color="#0b3d91"/></radialGradient></defs><ellipse cx="20" cy="20" rx="18" ry="6" fill="none" stroke="#1e6fd9" stroke-width="0.8" transform="rotate(-20 20 20)"/><circle cx="20" cy="20" r="9" fill="url(#lg5)"/><circle cx="31" cy="11" r="1.8" fill="#fc3d21"/></svg>
+        <div>
+          <div class="logo-wordmark"><span class="logo-cosmos">AESA</span><span class="logo-explorer">.GOV</span></div>
+          <p class="footer-tagline">Fronteira do conhecimento humano</p>
+        </div>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col"><h5>EXPLORAR</h5><a href="#live">Missões Ao Vivo</a><a href="#launches">Lançamentos</a><a href="#iss">ISS Tracker</a><a href="#gallery">Galeria</a></div>
+        <div class="footer-col"><h5>AGÊNCIAS</h5><a href="https://www.nasa.gov" target="_blank" rel="noopener">NASA ↗</a><a href="https://www.spacex.com" target="_blank" rel="noopener">SpaceX ↗</a><a href="https://www.esa.int" target="_blank" rel="noopener">ESA ↗</a></div>
+        <div class="footer-col"><h5>CONTA</h5><a href="#" onclick="openLogin()">Login</a><a href="#" onclick="openRegister()">Cadastrar</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Agência de Exploração do Sistema Astronômico — Dados: NASA API · Open Notify API · SpaceX API</span>
+      <span class="mono">v2.0.0 · <span id="footerTime"></span></span>
+    </div>
+  </footer>
+
+  <!-- MODALS -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+      <div class="modal-header">
+        <div class="modal-logo-icon"><svg viewBox="0 0 40 40" width="44" height="44"><defs><radialGradient id="mlg" cx="38%" cy="35%" r="65%"><stop offset="0%" stop-color="#4a9eff"/><stop offset="100%" stop-color="#0b3d91"/></radialGradient></defs><ellipse cx="20" cy="20" rx="18" ry="6" fill="none" stroke="#1e6fd9" stroke-width="0.8" transform="rotate(-20 20 20)"/><circle cx="20" cy="20" r="9" fill="url(#mlg)"/><circle cx="31" cy="11" r="1.8" fill="#fc3d21"/></svg></div>
+        <h2>ACESSO À MISSÃO</h2>
+        <p>Entre para acompanhar missões ao vivo</p>
+      </div>
+      <div class="form-group"><label>EMAIL</label><input type="email" id="loginEmail" placeholder="astronauta@email.com" autocomplete="email"/></div>
+      <div class="form-group"><label>SENHA</label><input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password"/></div>
+      <div class="modal-msg" id="loginMsg"></div>
+      <button class="btn-modal" id="loginSubmit" onclick="handleLogin()">ENTRAR NA MISSÃO</button>
+      <p class="modal-switch">Novo por aqui? <a href="#" onclick="switchModal('loginModal','registerModal')">Criar conta grátis</a></p>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="registerModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('registerModal')">✕</button>
+      <div class="modal-header">
+        <div class="modal-logo-icon"><svg viewBox="0 0 40 40" width="44" height="44"><defs><radialGradient id="rlg" cx="38%" cy="35%" r="65%"><stop offset="0%" stop-color="#4a9eff"/><stop offset="100%" stop-color="#0b3d91"/></radialGradient></defs><ellipse cx="20" cy="20" rx="18" ry="6" fill="none" stroke="#1e6fd9" stroke-width="0.8" transform="rotate(-20 20 20)"/><circle cx="20" cy="20" r="9" fill="url(#rlg)"/><circle cx="31" cy="11" r="1.8" fill="#fc3d21"/></svg></div>
+        <h2>INICIAR MISSÃO</h2>
+        <p>Crie sua conta e explore o universo</p>
+      </div>
+      <div class="form-group"><label>NOME DE ASTRONAUTA</label><input type="text" id="regName" placeholder="Comandante Silva" autocomplete="name"/></div>
+      <div class="form-group"><label>EMAIL</label><input type="email" id="regEmail" placeholder="astronauta@email.com" autocomplete="email"/></div>
+      <div class="form-group"><label>SENHA</label><input type="password" id="regPassword" placeholder="Mínimo 6 caracteres" autocomplete="new-password" oninput="updatePassStrength(this.value)"/></div>
+      <div class="pass-strength"><div class="ps-bar" id="psBar"></div><span class="ps-label" id="psLabel"></span></div>
+      <div class="modal-msg" id="registerMsg"></div>
+      <button class="btn-modal" id="registerSubmit" onclick="handleRegister()">DECOLAR 🚀</button>
+      <p class="modal-switch">Já tem conta? <a href="#" onclick="switchModal('registerModal','loginModal')">Fazer login</a></p>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="userPanel">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('userPanel')">✕</button>
+      <div class="modal-header">
+        <div class="modal-logo-icon" style="font-size:40px">👨‍🚀</div>
+        <h2 id="panelGreeting">BEM-VINDO, ASTRONAUTA</h2>
+        <p id="panelEmail" class="mono" style="font-size:12px;color:#4a9eff;margin-top:4px"></p>
+      </div>
+      <div class="user-info-box">
+        <div class="uib-row"><span>Status</span><span class="mono" style="color:#2ecc71">● ATIVO</span></div>
+        <div class="uib-row"><span>Membro desde</span><span id="panelDate" class="mono">—</span></div>
+        <div class="uib-row"><span>Missões acompanhadas</span><span class="mono accent">6 ao vivo</span></div>
+        <div class="uib-row"><span>Próximo lançamento</span><span class="mono">15 ABR 2026</span></div>
+      </div>
+      <button class="btn-modal btn-danger" onclick="handleLogout()">ENCERRAR MISSÃO</button>
+    </div>
+  </div>
+
+  <button class="scroll-top" id="scrollTop" title="Voltar ao topo">↑</button>
+
+  <script src="app.js"></script>
+</body>
+</html>
